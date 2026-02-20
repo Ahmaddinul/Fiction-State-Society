@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSS - Pusat Roleplay & News</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            background-image: linear-gradient(#1e293b 1px, transparent 1px), 
+                              linear-gradient(90deg, #1e293b 1px, transparent 1px);
+            background-size: 25px 25px;
+        }
+        .content-hide { max-height: 0; overflow: hidden; transition: all 0.4s ease-out; opacity: 0; }
+        .content-show { max-height: 1500px; transition: all 0.5s ease-in; opacity: 1; }
+    </style>
+</head>
+<body class="text-white font-sans p-4 max-w-md mx-auto">
+
+    <header class="flex justify-between items-center p-3 bg-slate-900/80 backdrop-blur-sm rounded-2xl border border-slate-700 mb-6 sticky top-4 z-50">
+        <div class="flex items-center gap-3">
+            <img src="https://image2url.com/r2/default/images/1771594263411-101529ae-f253-4b02-a479-b0993ada9260.png" class="w-10 h-10 object-contain" alt="Logo">
+            <div>
+                <h1 class="font-bold text-sky-400 uppercase text-[12px]">FICTIONAL STATE SOCIETY</h1>
+                <p class="text-[9px] text-slate-400">Organisasi Roleplay Negara Fiksi</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-slate-900/60 p-8 rounded-3xl border border-slate-800 text-center mb-6 shadow-lg">
+        <h2 class="text-2xl font-extrabold text-sky-400 mb-4 uppercase tracking-tight">Pusat Roleplay Resmi Komunitas FSS</h2>
+        <p class="text-slate-300 text-sm leading-relaxed mb-8">
+            Tempat mengelola negara, menyatukan perkembangan ekonomi, militer, dan populasi secara real-time.
+        </p>
+        <div class="flex justify-center gap-4">
+            <a href="https://www.tiktok.com/@fictionalstatesociety" target="_blank" class="bg-slate-800 p-2 rounded-full border border-slate-700 hover:scale-110 transition-transform">
+                <img src="https://image2url.com/r2/default/images/1771595563333-fd8a233b-e16b-4192-94f1-2a52ff9ebf69.png" class="w-8 h-8">
+            </a>
+            <a href="https://chat.whatsapp.com/G7qDEaP0onWLlfDxVh1Bpl" target="_blank" class="bg-slate-800 p-2 rounded-full border border-slate-700 hover:scale-110 transition-transform">
+                <img src="https://image2url.com/r2/default/images/1771596021429-a2828d0a-aa21-4d1a-b023-f46eea8ec567.png" class="w-8 h-8">
+            </a>
+        </div>
+    </section>
+
+    <div onclick="toggleData('dataContent', 'arrow1')" class="bg-white p-4 rounded-3xl border border-slate-200 flex gap-4 items-center mb-4 shadow-xl cursor-pointer active:scale-95 transition-transform">
+        <div class="w-16 h-16 overflow-hidden rounded-xl bg-sky-100 flex-shrink-0">
+            <img src="https://image2url.com/r2/default/images/1771596491588-7f24671b-c12d-44c2-822a-df47de58a5b0.png" class="w-full h-full object-cover">
+        </div>
+        <div class="flex-grow">
+            <h3 class="font-bold text-sky-500 text-lg">Data Negara</h3>
+            <p class="text-[11px] text-slate-500 leading-tight">Daftar & Cek Rank Militer</p>
+        </div>
+        <div id="arrow1" class="text-sky-500 font-bold transition-transform">▼</div>
+    </div>
+
+    <div id="dataContent" class="content-hide mb-6">
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xl space-y-4 text-slate-800">
+            <h4 class="text-sky-600 font-bold text-center border-b border-slate-100 pb-2 uppercase text-sm">Formulir Rank Militer</h4>
+            
+            <div class="space-y-3 text-sm">
+                <div>
+                    <label class="text-[10px] font-bold text-slate-400">NAMA NEGARA</label>
+                    <input id="nameInput" type="text" placeholder="Masukkan nama negara..." class="w-full bg-slate-50 border border-slate-200 p-2 rounded-lg outline-none focus:ring-1 focus:ring-sky-500">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-slate-400">URL BENDERA</label>
+                    <input id="flagInput" type="text" placeholder="https://..." class="w-full bg-slate-50 border border-slate-200 p-2 rounded-lg outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input id="milAD" type="number" placeholder="Personel AD" class="w-full bg-slate-50 border border-slate-200 p-2 rounded-lg outline-none">
+                    <input id="milAL" type="number" placeholder="Personel AL" class="w-full bg-slate-50 border border-slate-200 p-2 rounded-lg outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input id="milAU" type="number" placeholder="Personel AU" class="w-full bg-slate-50 border border-slate-200 p-2 rounded-lg outline-none">
+                    <input id="milNuke" type="number" placeholder="Senjata Strategis" class="w-full bg-slate-50 border border-slate-200 p-2 rounded-lg outline-none">
+                </div>
+                <button onclick="prosesRank()" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 rounded-xl transition-all shadow-md">KALKULASI KEKUATAN</button>
+            </div>
+        </div>
+    </div>
+
+    <div onclick="toggleData('newsContent', 'arrow2')" class="bg-white p-4 rounded-3xl border border-slate-200 flex gap-4 items-center mb-4 shadow-xl cursor-pointer active:scale-95 transition-transform">
+        <div class="w-16 h-16 overflow-hidden rounded-xl bg-sky-100 flex-shrink-0 flex items-center justify-center text-3xl">
+            📰
+        </div>
+        <div class="flex-grow">
+            <h3 class="font-bold text-sky-500 text-lg">FSS News</h3>
+            <p class="text-[11px] text-slate-500 leading-tight">Berita & Informasi Negara Fiksi</p>
+        </div>
+        <div id="arrow2" class="text-sky-500 font-bold transition-transform">▼</div>
+    </div>
+
+    <div id="newsContent" class="content-hide mb-6">
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xl space-y-4 text-slate-800">
+            <h4 class="text-sky-600 font-bold text-center border-b border-slate-100 pb-2 uppercase text-sm">Daftarkan Berita Negara</h4>
+            
+            <div class="space-y-3 text-sm">
+                <div>
+                    <label class="text-[10px] font-bold text-slate-400">NAMA NEGARA</label>
+                    <input id="newsCountry" type="text" placeholder="Nama negara pengirim..." class="w-full bg-slate-50 border border-slate-200 p-2 rounded-lg outline-none">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-slate-400">JUDUL BERITA</label>
+                    <input id="newsTitle" type="text" placeholder="Judul berita utama..." class="w-full bg-slate-50 border border-slate-200 p-2 rounded-lg outline-none">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-slate-400">ISI BERITA</label>
+                    <textarea id="newsBody" rows="4" placeholder="Tuliskan detail berita negara di sini..." class="w-full bg-slate-50 border border-slate-200 p-2 rounded-lg outline-none resize-none"></textarea>
+                </div>
+                <button onclick="publishNews()" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 rounded-xl transition-all shadow-md">PUBLIKASIKAN BERITA</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="result" class="hidden pb-10">
+        <div class="bg-white p-6 rounded-3xl text-slate-800 shadow-2xl text-center border border-sky-100">
+            <img id="resFlag" src="" class="h-20 w-32 object-cover rounded-lg mx-auto mb-2 shadow-sm border">
+            <h4 id="resCountryName" class="font-black text-sky-600 uppercase tracking-widest text-sm">NAMA NEGARA</h4>
+            <div id="finalRank" class="text-5xl font-black text-slate-900 my-2">S+</div>
+            <p id="rankDesc" class="text-[10px] text-slate-500 px-4 italic"></p>
+        </div>
+    </div>
+
+    <div id="newsFeed" class="hidden pb-10">
+        <div class="bg-sky-50 border-2 border-sky-200 p-5 rounded-3xl text-slate-800">
+            <div class="flex items-center gap-2 mb-2">
+                <span class="bg-sky-500 text-white text-[9px] px-2 py-1 rounded-full font-bold uppercase">BREAKING NEWS</span>
+                <span id="feedCountry" class="text-[10px] font-bold text-sky-700"></span>
+            </div>
+            <h3 id="feedTitle" class="font-bold text-lg leading-tight mb-2 text-slate-900"></h3>
+            <p id="feedBody" class="text-xs text-slate-600 leading-relaxed"></p>
+        </div>
+    </div>
+
+    <script>
+        function toggleData(id, arrowId) {
+            const content = document.getElementById(id);
+            const arrow = document.getElementById(arrowId);
+            content.classList.toggle('content-hide');
+            content.classList.toggle('content-show');
+            arrow.style.transform = content.classList.contains('content-show') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function prosesRank() {
+            const name = document.getElementById('nameInput').value;
+            const flag = document.getElementById('flagInput').value;
+            const ad = parseInt(document.getElementById('milAD').value) || 0;
+            const al = parseInt(document.getElementById('milAL').value) || 0;
+            const au = parseInt(document.getElementById('milAU').value) || 0;
+            const nuke = parseInt(document.getElementById('milNuke').value) || 0;
+
+            if(!name || !flag) return alert("Nama Negara dan URL Bendera wajib diisi!");
+
+            const totalScore = ad + al + au + (nuke * 10);
+            let rank = "D";
+            let desc = "";
+
+            if(totalScore > 500000) { rank = "S+"; desc = "Kekuatan militer global utama, dominasi total."; }
+            else if(totalScore > 200000) { rank = "A"; desc = "Kekuatan militer regional yang sangat disegani."; }
+            else if(totalScore > 50000) { rank = "B"; desc = "Pertahanan nasional yang solid."; }
+            else { rank = "C"; desc = "Kekuatan pertahanan terbatas."; }
+
+            document.getElementById('resCountryName').innerText = name;
+            document.getElementById('resFlag').src = flag;
+            document.getElementById('finalRank').innerText = rank;
+            document.getElementById('rankDesc').innerText = desc;
+            
+            document.getElementById('result').classList.remove('hidden');
+            document.getElementById('newsFeed').classList.add('hidden'); // Sembunyikan news jika ada
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function publishNews() {
+            const country = document.getElementById('newsCountry').value;
+            const title = document.getElementById('newsTitle').value;
+            const body = document.getElementById('newsBody').value;
+
+            if(!country || !title || !body) return alert("Semua kolom berita wajib diisi!");
+
+            document.getElementById('feedCountry').innerText = country;
+            document.getElementById('feedTitle').innerText = title;
+            document.getElementById('feedBody').innerText = body;
+
+            document.getElementById('newsFeed').classList.remove('hidden');
+            document.getElementById('result').classList.add('hidden'); // Sembunyikan rank jika ada
+            document.getElementById('newsFeed').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
